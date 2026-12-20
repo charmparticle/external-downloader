@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 14px system-ui, sans-serif; padding: 12px 16px; max-width: 560px; }
+    label { display: block; margin: 12px 0 4px; font-weight: 600; }
+    label.inline { font-weight: normal; display: flex; gap: 8px; align-items: center; }
+    input[type=text], input[type=number], select { width: 100%; box-sizing: border-box; padding: 6px; }
+    input[type=text], input[type=number] { font-family: ui-monospace, monospace; }
+    .hint { color: #666; font-size: 12px; margin-top: 2px; }
+    .row { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+    #status { font-size: 12px; white-space: pre-wrap; }
+    .ok { color: #1b7f3b; } .bad { color: #b00020; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <label class="inline"><input type="checkbox" id="enabled"> Intercept all downloads and send them to the download engine</label>
+
+  <label for="engine">Download engine</label>
+  <select id="engine">
+    <option value="curl">curl</option>
+    <option value="wget">wget</option>
+    <option value="aria2c">aria2c</option>
+    <option value="jdownloader">JDownloader 2</option>
+  </select>
+  <div class="hint" id="engineHint"></div>
+
+  <label for="folder">Download folder</label>
+  <input type="text" id="folder" placeholder="~/Downloads">
+  <div class="hint" id="folderHint">Absolute path or ~/… . Leave empty for ~/Downloads. Created if it doesn't exist.<br>
+    Windows example: C:\Users\rob\Downloads\curl</div>
+
+  <div id="argsBox">
+    <label for="extraArgs">Extra <span id="argsEngine">curl</span> arguments</label>
+    <input type="text" id="extraArgs">
+    <div class="hint">Added to every command for this engine (each engine keeps its own). Passed as separate arguments, never through a shell.</div>
+  </div>
+
+  <div id="jdBox" hidden>
+    <label for="jdPort">JDownloader Click'n'Load port</label>
+    <input type="number" id="jdPort" min="1" max="65535" placeholder="9666">
+    <label class="inline"><input type="checkbox" id="jdAutostart"> Start downloads right away (otherwise they wait in LinkGrabber)</label>
+  </div>
+
+  <label class="inline"><input type="checkbox" id="passCookies"> Forward site cookies (needed for logged-in downloads)</label>
+  <label class="inline"><input type="checkbox" id="notify"> Show notifications</label>
+
+  <div class="row">
+    <button id="save">Save</button>
+    <button id="test">Test native host</button>
+  </div>
+  <div class="row"><span id="status"></span></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

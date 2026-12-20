@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --fg:#15141a; --muted:#5b5b66; --bg:#fff; --line:#e0e0e6; --track:#e8e8ee;
+            --bar:#0060df; --ok:#1b7f3b; --bad:#b00020; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg:#fbfbfe; --muted:#a8a8b3; --bg:#2b2a33; --line:#45444f; --track:#45444f;
+              --bar:#00ddff; --ok:#54ffbd; --bad:#ff848b; }
+    }
+    body { font: 13px system-ui, sans-serif; color: var(--fg); background: var(--bg);
+           width: 380px; margin: 0; }
+    header { display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+             border-bottom: 1px solid var(--line); }
+    header strong { flex: 1; }
+    label { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+    #list { max-height: 420px; overflow-y: auto; }
+    .job { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .top { display: flex; gap: 8px; align-items: baseline; }
+    .name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track { height: 6px; background: var(--track); border-radius: 3px; margin: 6px 0 4px; overflow: hidden; }
+    .fill { height: 100%; background: var(--bar); border-radius: 3px; transition: width .3s; }
+    .indeterminate .fill { width: 30% !important; animation: slide 1.2s ease-in-out infinite; }
+    @keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+    .meta { color: var(--muted); font-size: 12px; }
+    .done .meta { color: var(--ok); } .failed .meta { color: var(--bad); }
+    .done .fill, .sent .fill { background: var(--ok); } .sent .meta { color: var(--ok); }
+    select { font: inherit; font-size: 12px; color: var(--fg); background: var(--bg);
+             border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+    .done .fill { background: var(--ok); } .failed .fill, .cancelled .fill { background: var(--bad); }
+    button { font: inherit; font-size: 12px; cursor: pointer; background: none; border: 1px solid var(--line);
+             color: var(--fg); border-radius: 4px; padding: 2px 8px; }
+    button:hover { background: var(--track); }
+    .empty { padding: 24px 12px; text-align: center; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; padding: 8px 12px; }
+    a { color: var(--bar); cursor: pointer; text-decoration: none; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Downloader</strong>
+    <select id="engine" title="Download engine"></select>
+    <label><input type="checkbox" id="enabled"> Intercept</label>
+  </header>
+  <div id="list"></div>
+  <footer>
+    <a id="clear">Clear finished</a>
+    <a id="settings">Settings</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

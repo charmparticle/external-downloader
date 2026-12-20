@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "name": "External Downloader",
+  "version": "1.2.0",
+  "description": "Intercepts Firefox downloads and hands them to curl, wget, aria2c or JDownloader.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "external-downloader@local",
+      "strict_min_version": "102.0"
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "cookies",
+    "notifications",
+    "contextMenus",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_icon": "icon.svg",
+    "default_title": "External Downloader",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}

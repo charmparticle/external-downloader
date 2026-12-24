@@ -33,8 +33,8 @@ powershell -ExecutionPolicy Bypass -File .\install_windows.ps1
 ```
 
 ### 2. Extension
-- **Quick test:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick `extension/manifest.json` (or `external-downloader.xpi`). The add-on is removed when Firefox restarts.
-- **Permanent:** release Firefox only installs signed add-ons. Sign it as an unlisted, self-distributed add-on, which AMO approves automatically:
+- **Dev:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick `extension/manifest.json` (or `external-downloader.xpi`). The add-on is removed when Firefox restarts.
+- **Stable:** open the xpi via file -> open, and install it normally like any other addon.
   ```bash
   npm i -g web-ext
   cd extension

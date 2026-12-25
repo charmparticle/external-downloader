@@ -35,13 +35,6 @@ powershell -ExecutionPolicy Bypass -File .\install_windows.ps1
 ### 2. Extension
 - **Dev:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick `extension/manifest.json` (or `external-downloader.xpi`). The add-on is removed when Firefox restarts.
 - **Stable:** open the xpi via file -> open, and install it normally like any other addon.
-  ```bash
-  npm i -g web-ext
-  cd extension
-  web-ext sign --channel=unlisted --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JWT_SECRET
-  ```
-  You can also install the unsigned `.xpi` on Firefox Developer Edition, Nightly or ESR after setting `xpinstall.signatures.required = false` in `about:config`.
-- **Fleet rollout:** use the `ExtensionSettings` enterprise policy pointing at the signed `.xpi`, and push the native host with the installer scripts.
 
 ### 3. Configure
 Open the add-on's **Settings** page (`about:addons` → External Downloader → Preferences) and:
